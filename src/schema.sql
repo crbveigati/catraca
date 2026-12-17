@@ -31,3 +31,30 @@ CREATE TABLE IF NOT EXISTS events (
 );
 CREATE INDEX IF NOT EXISTS events_organizer_idx ON events (organizer_id);
 CREATE INDEX IF NOT EXISTS events_status_idx ON events (status);
+
+-- F03: ingressos e respostas do gateway simulado.
+CREATE TABLE IF NOT EXISTS tickets (
+  id TEXT PRIMARY KEY,
+  code TEXT NOT NULL UNIQUE,
+  event_id TEXT NOT NULL REFERENCES events(id),
+  user_id TEXT REFERENCES users(id),
+  buyer_email TEXT NOT NULL,
+  channel TEXT NOT NULL CHECK (channel IN ('web', 'partner')),
+  price_cents INTEGER NOT NULL CHECK (price_cents > 0),
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'confirmed', 'declined', 'cancelled', 'refunded')),
+  checked_in BOOLEAN NOT NULL DEFAULT false,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS tickets_event_idx ON tickets (event_id);
+CREATE INDEX IF NOT EXISTS tickets_user_idx ON tickets (user_id);
+
+-- Resposta do gateway: decidida na compra, entregue de forma assíncrona quando due_at vence.
+-- applied = a resposta mudou o ingresso (false quando ele já não estava pendente).
+CREATE TABLE IF NOT EXISTS gateway_responses (
+  ticket_id TEXT PRIMARY KEY REFERENCES tickets(id) ON DELETE CASCADE,
+  outcome TEXT NOT NULL CHECK (outcome IN ('approved', 'declined')),
+  due_at TIMESTAMPTZ NOT NULL,
+  delivered_at TIMESTAMPTZ,
+  applied BOOLEAN
+);
+CREATE INDEX IF NOT EXISTS gateway_responses_due_idx ON gateway_responses (due_at) WHERE delivered_at IS NULL;
