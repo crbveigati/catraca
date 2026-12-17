@@ -1,0 +1,21 @@
+{
+  "name": "catraca",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Catraca: venda de ingressos para eventos pequenos (MVP)",
+  "scripts": {
+    "start": "node src/server.js",
+    "up": "bash scripts/up.sh",
+    "down": "bash scripts/down.sh",
+    "gates": "bash scripts/gates.sh",
+    "gates:in-container": "node scripts/test-db.js && find src test scripts tools \\( -name '*.js' -o -name '*.mjs' \\) -exec node --check {} \\; && echo 'sintaxe ok' && node --test --test-concurrency=1 'test/**/*.test.js'"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
