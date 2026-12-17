@@ -2,6 +2,7 @@ import { createPool, migrate } from '../src/db.js';
 import { seed } from '../src/seed.js';
 import { createApp } from '../src/app.js';
 import { config as baseConfig } from '../src/config.js';
+import { startGatewayWorker } from '../src/gateway-worker.js';
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -28,6 +29,8 @@ export async function startTestServer() {
   const server = await new Promise((resolve) => { const s = app.listen(0, () => resolve(s)); });
   const base = 'http://127.0.0.1:' + server.address().port;
   const stoppers = [];
+  const worker = startGatewayWorker(pool, config, { error: () => {} });
+  stoppers.push(worker.stop);
   return {
     pool, base, config, stoppers,
     async close() { for (const s of stoppers) s(); await new Promise((r) => server.close(r)); await pool.end(); },
