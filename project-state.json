@@ -23,9 +23,9 @@
       "name": "Eventos e área do organizador",
       "wave": "W2",
       "dir": "features/F02-eventos",
-      "status": "planned",
-      "branch": null,
-      "pr": null,
+      "status": "in_review",
+      "branch": "feat/F02-eventos",
+      "pr": "https://github.com/crbveigati/catraca/pull/2",
       "latestReport": null
     },
     {
