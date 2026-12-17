@@ -27,6 +27,7 @@ const sh = (cmd, timeoutS) => new Promise((resolve) => {
   const t = setTimeout(() => { outp += '\n[timeout após ' + timeoutS + ' s]'; p.kill('SIGKILL'); }, timeoutS * 1000);
   p.on('close', (code) => { clearTimeout(t); resolve({ code, out: outp, secs: (Date.now() - started) / 1000 }); });
 });
+const B = String.fromCharCode(96); // crase, para o markdown do relatório
 const clip = (s, n) => (s.length <= n ? s : s.slice(0, n / 2) + '\n...[cortado ' + (s.length - n) + ' caracteres]...\n' + s.slice(-n / 2));
 
 const system = [
