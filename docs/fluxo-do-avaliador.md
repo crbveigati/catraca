@@ -115,4 +115,4 @@ O script foi corrigido no commit `79731cb` (comparações literais sem `eval`; `
 
 ## Rajadas (passo 15) repetidas
 
-Além das duas rajadas do passo 15 em cada execução (E4 e E5: 5×202 e 25×409 nas duas execuções, 8 rajadas HTTP de 30 ao todo), cada execução dos gates roda 5 rodadas de 30 compras simultâneas direto na função de compra e 2 rodadas pela API HTTP, sempre em eventos novos de lotação 5.
+Além das duas rajadas do passo 15 em cada execução (E4 e E5: 5×202 e 25×409 nas duas execuções, 4 rajadas HTTP de 30 ao todo), cada execução dos gates roda 5 rodadas de 30 compras simultâneas direto na função de compra e 2 rodadas pela API HTTP, sempre em eventos novos de lotação 5.
