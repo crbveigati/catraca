@@ -43,10 +43,10 @@
       "name": "API de parceiros",
       "wave": "W4",
       "dir": "features/F04-api-parceiros",
-      "status": "in_review",
+      "status": "done",
       "branch": "feat/F04-api-parceiros",
-      "pr": null,
-      "latestReport": null
+      "pr": "https://github.com/crbveigati/catraca/pull/4",
+      "latestReport": "features/F04-api-parceiros/reports/2026-12-16T2255-avaliacao-1.md"
     },
     {
       "id": "F05",
@@ -68,5 +68,6 @@
       "pr": null,
       "latestReport": null
     }
-  ]
+  ],
+  "updatedAt": "2026-12-17T01:57:03.403Z"
 }
