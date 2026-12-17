@@ -4,6 +4,7 @@ import { page } from './html.js';
 import { authRoutes } from './routes/auth.js';
 import { orgRoutes } from './routes/org.js';
 import { storeRoutes } from './routes/store.js';
+import { partnerRoutes } from './routes/partner.js';
 
 export function createApp({ pool, config }) {
   const app = express();
@@ -12,6 +13,9 @@ export function createApp({ pool, config }) {
   app.get('/health', async (req, res) => {
     try { await pool.query('SELECT 1'); res.json({ ok: true }); } catch { res.status(503).json({ ok: false }); }
   });
+
+  // API de parceiros: JSON e chave própria, antes do formulário e da sessão da interface.
+  app.use('/api/partner', partnerRoutes(pool, config));
 
   app.use(express.urlencoded({ extended: false, limit: '32kb' }));
   app.use(sessionMiddleware(pool));
