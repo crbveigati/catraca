@@ -10,6 +10,7 @@ Leia este arquivo antes de qualquer tarefa. Ele vale para qualquer ferramenta (o
 | Derrubar tudo | `./scripts/down.sh` | `--purge` também apaga o volume do banco |
 | Gates (sintaxe + testes automatizados) | `./scripts/gates.sh` | roda em container, num banco `catraca_test` separado, com o gateway acelerado |
 | Rajadas de concorrência (manual) | `docker compose exec -T app node scripts/burst.js 5` | com o produto no ar |
+| Fluxo do avaliador, passos 1 a 17 | `./scripts/fluxo-avaliador.sh` | sobe, executa e confere tudo por linha de comando; leva ~3 min por causa dos cartões lentos |
 | Avaliar uma feature | `node tools/evaluator/evaluate.mjs --feature F0X --repo <clone-limpo> --out features/<pasta>/reports/<data>-avaliacao-N.md` | precisa de `OPENAI_API_KEY`; nunca rode no worktree de implementação |
 
 Atalhos equivalentes: `npm run up`, `npm run down`, `npm run gates`.
