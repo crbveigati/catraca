@@ -66,8 +66,8 @@
       "status": "in_review",
       "branch": "feat/F06-cancelamento",
       "pr": "https://github.com/crbveigati/catraca/pull/6",
-      "latestReport": null
+      "latestReport": "features/F06-cancelamento/reports/2026-12-16T2305-avaliacao-1.md"
     }
   ],
-  "updatedAt": "2026-12-17T02:04:32.863Z"
+  "updatedAt": "2026-12-17T02:08:30.095Z"
 }
