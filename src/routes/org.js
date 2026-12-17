@@ -1,6 +1,8 @@
 import { Router } from 'express';
-import { page, esc, errorsBlock, brl, formatDateTime, toLocalInput, EVENT_STATUS_LABEL } from '../html.js';
+import { page, esc, errorsBlock, brl, formatDateTime, toLocalInput, EVENT_STATUS_LABEL, STATUS_LABEL } from '../html.js';
 import { requireRole } from '../auth.js';
+import { checkIn, CHECKIN_MESSAGES } from '../checkin.js';
+import { eventDashboard } from '../dashboard.js';
 import { validateEventInput, createEvent, updateEvent, publishEvent, loadOwnEvent, listOwnEvents } from '../events.js';
 
 const FLASH = { created: 'Evento criado como rascunho.', updated: 'Evento atualizado.', published: 'Evento publicado.' };
@@ -21,7 +23,7 @@ function eventForm(action, form, submitLabel) {
 const formFromEvent = (ev) => ({ name: ev.name, startsAt: toLocalInput(ev.starts_at), venue: ev.venue, capacity: ev.capacity, price: (ev.price_cents / 100).toFixed(2).replace('.', ',') });
 
 // Página de gestão do evento (R04): editar, publicar e, nas features seguintes, check-in, painel e cancelamento.
-async function renderManagement(pool, req, ev, { errors = [], msg = '', form = null } = {}) {
+async function renderManagement(pool, req, ev, { errors = [], msg = '', form = null, checkinResult = '' } = {}) {
   const base = '/org/events/' + ev.id;
   let body = errorsBlock(errors) + (msg ? '<p class="msg" id="flash">' + esc(msg) + '</p>' : '');
   body += '<p>Status: <strong id="event-status">' + EVENT_STATUS_LABEL[ev.status] + '</strong></p>';
@@ -29,7 +31,28 @@ async function renderManagement(pool, req, ev, { errors = [], msg = '', form = n
   body += '<p>Endereço desta página de gestão: <code>' + base + '</code></p>';
   if (ev.status === 'draft') body += '<form method="post" action="' + base + '/publish"><button type="submit">Publicar evento</button></form>';
   body += '<h2>Editar evento</h2>' + eventForm(base + '/edit', form || formFromEvent(ev), 'Salvar alterações');
+  body += await operationSections(pool, ev, checkinResult);
   return page(req.user, ev.name, body);
+}
+
+// F05: check-in (R10), painel (R12) e ingressos do evento, na página de gestão.
+async function operationSections(pool, ev, checkinResult) {
+  const base = '/org/events/' + ev.id;
+  let html = '<h2>Check-in</h2>';
+  if (checkinResult) html += '<p class="msg" id="checkin-result"><strong>' + esc(checkinResult) + '</strong></p>';
+  html += '<form method="post" action="' + base + '/checkin" id="checkin-form"><label>Código do ingresso <input name="code" maxlength="16" required autofocus></label><button type="submit">Validar entrada</button></form>';
+  const d = await eventDashboard(pool, ev.id);
+  html += '<h2>Painel</h2><table id="painel">'
+    + [['Confirmados', d.confirmed], ['Pendentes', d.pending], ['Check-ins', d.checkins], ['Vagas disponíveis', d.available], ['Receita', brl(d.revenue)], ['Estornados', d.refunded]]
+      .map(([k, v]) => '<tr><th>' + k + '</th><td>' + v + '</td></tr>').join('')
+    + '</table>';
+  const { rows } = await pool.query('SELECT code, channel, buyer_email, status, checked_in, price_cents FROM tickets WHERE event_id = $1 ORDER BY created_at', [ev.id]);
+  html += '<h2>Ingressos</h2>' + (rows.length
+    ? '<table id="event-tickets"><tr><th>Código</th><th>Canal</th><th>Comprador</th><th>Status</th><th>Check-in</th><th>Preço pago</th></tr>'
+      + rows.map((t) => '<tr><td>' + esc(t.code) + '</td><td>' + (t.channel === 'web' ? 'vitrine' : 'API') + '</td><td>' + esc(t.buyer_email) + '</td><td>' + STATUS_LABEL[t.status] + '</td><td>' + (t.checked_in ? 'sim' : 'não') + '</td><td>' + brl(t.price_cents) + '</td></tr>').join('')
+      + '</table>'
+    : '<p>Nenhum ingresso vendido.</p>');
+  return html;
 }
 
 export function orgRoutes(pool) {
@@ -88,6 +111,16 @@ export function orgRoutes(pool) {
         return res.status(409).send(await renderManagement(pool, req, ev, { errors: ['Só um evento em rascunho pode ser publicado.'] }));
       }
       res.redirect(303, '/org/events/' + ev.id + '?ok=published');
+    } catch (err) { next(err); }
+  });
+
+  r.post('/org/events/:id/checkin', async (req, res, next) => {
+    try {
+      const ev = await loadOwnEvent(pool, req.user.id, req.params.id);
+      if (!ev) return notFound(req, res);
+      const key = await checkIn(pool, ev.id, req.body.code);
+      const fresh = await loadOwnEvent(pool, req.user.id, ev.id);
+      res.send(await renderManagement(pool, req, fresh, { checkinResult: CHECKIN_MESSAGES[key] }));
     } catch (err) { next(err); }
   });
 

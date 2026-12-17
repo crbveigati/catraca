@@ -53,8 +53,8 @@
       "name": "Check-in e painel do evento",
       "wave": "W4",
       "dir": "features/F05-checkin-painel",
-      "status": "planned",
-      "branch": null,
+      "status": "in_review",
+      "branch": "feat/F05-checkin-painel",
       "pr": null,
       "latestReport": null
     },
