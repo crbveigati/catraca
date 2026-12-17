@@ -12,6 +12,8 @@
 - Campos dos formulários (application/x-www-form-urlencoded): cadastro `POST /signup` → `name, email, password`; login `POST /login` → `email, password`; evento `POST /org/events` e `POST /org/events/{id}/edit` → `name, startsAt, venue, capacity, price` (todos obrigatórios); compra `POST /events/{id}/buy` → `cardNumber`; check-in `POST /org/events/{id}/checkin` → `code`. Publicar e cancelar: `POST /org/events/{id}/publish` e `POST /org/events/{id}/cancel`, sem corpo. A criação responde 303 com `Location: /org/events/{id}?ok=created`.
 - Datas dos formulários: `startsAt` no formato `AAAA-MM-DDTHH:MM` (horário de Brasília); preço como `100,00`.
 
+Onde ler os dados na interface: na página `/events/{id}` as vagas disponíveis ficam em `<span id="available">N</span>` (ex.: `curl -s $WEB/events/$E | grep -o 'id="available">[0-9]*'`); "Ingressos esgotados" fica em `<p class="soldout" id="sold-out">`; em `/my-tickets` cada ingresso é uma linha `<tr class="ticket">` com `<td class="status">` (rótulo) e `<td class="code">`.
+
 Preparação comum: como A, crie e publique um evento E (lotação 2, preço 100,00, data no mês seguinte) e guarde o id.
 
 ## Itens verificáveis
