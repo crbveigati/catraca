@@ -23,10 +23,10 @@
       "name": "Eventos e área do organizador",
       "wave": "W2",
       "dir": "features/F02-eventos",
-      "status": "in_review",
+      "status": "done",
       "branch": "feat/F02-eventos",
       "pr": "https://github.com/crbveigati/catraca/pull/2",
-      "latestReport": null
+      "latestReport": "features/F02-eventos/reports/2026-12-16T2232-avaliacao-3.md"
     },
     {
       "id": "F03",
