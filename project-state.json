@@ -33,9 +33,9 @@
       "name": "Vitrine, compra, Meus ingressos e gateway simulado",
       "wave": "W3",
       "dir": "features/F03-compra",
-      "status": "planned",
-      "branch": null,
-      "pr": null,
+      "status": "in_review",
+      "branch": "feat/F03-compra",
+      "pr": "https://github.com/crbveigati/catraca/pull/3",
       "latestReport": null
     },
     {
