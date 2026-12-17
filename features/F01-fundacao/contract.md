@@ -19,7 +19,7 @@
 - **F01-T4** `./scripts/gates.sh` termina com código 0 e a saída mostra o resumo do `node --test` com `# tests` maior que 0 e `# fail 0`.
 - **F01-T5** `POST /signup` com name, email novo e password responde 303 e grava `sid`; `GET /` com o cookie mostra o nome; `POST /logout` responde 303 e, depois, o mesmo cookie não identifica mais ninguém (`GET /` mostra "Entrar"); `POST /login` com as credenciais novas responde 303; repetir o `POST /signup` com o mesmo e-mail responde 422 com "Já existe uma conta com este e-mail.".
 - **F01-T6** O formulário `GET /signup` não tem campo de papel (`grep -c 'name="role"'` dá 0); um `POST /signup` com `role=organizer` extra cria mesmo assim um participante: com o cookie dele, `GET /org` responde 403. A tabela `users` só tem os dois organizadores da seed com `role='organizer'`.
-- **F01-T7** O produto sobe sem arquivo `.env` e sem chave de pagamento: `grep -riE 'stripe|pagar\.me|mercadopago|GATEWAY_(API_)?KEY' compose.yaml src` não encontra nada, e a subida de F01-T1 aconteceu sem nenhuma variável exportada.
+- **F01-T7** O produto sobe sem arquivo `.env`, sem nenhuma variável exportada e sem chave de pagamento: com o produto derrubado, `test ! -e .env && env -i PATH="$PATH" HOME="$HOME" ./scripts/up.sh` termina com código 0 (o `env -i` zera o ambiente) e `curl -s $WEB/health` responde `{"ok":true}`; `docker compose exec -T app env | grep -iE 'stripe|pagar|mercadopago|gateway.*key|payment'` não encontra nada; `grep -riE 'stripe|pagar\.me|mercadopago|GATEWAY_(API_)?KEY' compose.yaml src` não encontra nada.
 
 ## Mapeamento critério → itens
 
