@@ -13,10 +13,10 @@
       "name": "Fundação: harness, contas, sessão e seed",
       "wave": "W1",
       "dir": "features/F01-fundacao",
-      "status": "planned",
-      "branch": null,
-      "pr": null,
-      "latestReport": null
+      "status": "done",
+      "branch": "feat/F01-fundacao",
+      "pr": "https://github.com/crbveigati/catraca/pull/1",
+      "latestReport": "features/F01-fundacao/reports/2026-12-16T2226-avaliacao-2.md"
     },
     {
       "id": "F02",
