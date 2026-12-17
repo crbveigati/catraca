@@ -43,8 +43,8 @@
       "name": "API de parceiros",
       "wave": "W4",
       "dir": "features/F04-api-parceiros",
-      "status": "planned",
-      "branch": null,
+      "status": "in_review",
+      "branch": "feat/F04-api-parceiros",
       "pr": null,
       "latestReport": null
     },
