@@ -14,7 +14,7 @@
 
 Onde ler os dados na interface: na gestão `/org/events/{id}` (como o dono), evento cancelado mostra `<p class="error" id="cancelled-notice"><strong>Evento cancelado</strong>...` e não tem os formulários `action=".../edit"`, `.../publish` nem `.../cancel`; o resultado do check-in fica em `<p class="msg" id="checkin-result"><strong>MENSAGEM</strong></p>`; o painel é `<table id="painel">` com linhas `<tr><th>Confirmados</th><td>N</td></tr>` (Confirmados, Pendentes, Check-ins, Vagas disponíveis, Receita no formato `R$ 0,00`, Estornados). O cancelamento responde 303 com `Location: /org/events/{id}?ok=cancelled`.
 
-Preparação comum: como A, um evento publicado E3 (lotação 5, 50,00). Pela API, compre com `4000000000000003` (T5, fica pendente 30–39 s) e logo depois com `4000000000000001` (T6, código C6); espere T6 confirmed e cancele E3 antes de 30 s da compra de T5 com `POST /org/events/{E3}/cancel`.
+Preparação comum: como A, um evento publicado E3 (lotação 5, 50,00). Pela API, compre com `4000000000000003` (T5, fica pendente 30–39 s) e logo depois com `4000000000000001` (T6, código C6). O corpo da compra pela API precisa ter os dois campos, como em F04: `curl -s -X POST "$API/api/partner/events/$E3/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"t5@example.com","cardNumber":"4000000000000003"}'` (responde 202 com `ticketId`, `code` e `status:"pending"`; sem `buyerEmail` a resposta é 422 `invalid_request`, que vem antes do 404). "Corpo válido" nos itens abaixo significa esse formato; espere T6 confirmed e cancele E3 antes de 30 s da compra de T5 com `POST /org/events/{E3}/cancel`.
 
 ## Itens verificáveis
 
