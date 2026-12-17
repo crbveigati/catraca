@@ -3,9 +3,10 @@ import { page, esc, errorsBlock, brl, formatDateTime, toLocalInput, EVENT_STATUS
 import { requireRole } from '../auth.js';
 import { checkIn, CHECKIN_MESSAGES } from '../checkin.js';
 import { eventDashboard } from '../dashboard.js';
+import { cancelEvent } from '../cancel.js';
 import { validateEventInput, createEvent, updateEvent, publishEvent, loadOwnEvent, listOwnEvents } from '../events.js';
 
-const FLASH = { created: 'Evento criado como rascunho.', updated: 'Evento atualizado.', published: 'Evento publicado.' };
+const FLASH = { created: 'Evento criado como rascunho.', updated: 'Evento atualizado.', published: 'Evento publicado.', cancelled: 'Evento cancelado. Ingressos confirmados foram estornados e pendentes, cancelados.' };
 
 // Evento de outro organizador (ou inexistente): 404 sem nenhum dado do evento (R13).
 const notFound = (req, res) => res.status(404).send(page(req.user, 'Evento não encontrado', '<p>Evento não encontrado.</p>'));
@@ -29,8 +30,14 @@ async function renderManagement(pool, req, ev, { errors = [], msg = '', form = n
   body += '<p>Status: <strong id="event-status">' + EVENT_STATUS_LABEL[ev.status] + '</strong></p>';
   body += '<p>Início: ' + formatDateTime(ev.starts_at) + ' · Local: ' + esc(ev.venue) + ' · Lotação: ' + ev.capacity + ' · Preço: ' + brl(ev.price_cents) + '</p>';
   body += '<p>Endereço desta página de gestão: <code>' + base + '</code></p>';
-  if (ev.status === 'draft') body += '<form method="post" action="' + base + '/publish"><button type="submit">Publicar evento</button></form>';
-  body += '<h2>Editar evento</h2>' + eventForm(base + '/edit', form || formFromEvent(ev), 'Salvar alterações');
+  if (ev.status === 'cancelled') {
+    // F06 (R11): cancelamento é irreversível; sem edição, publicação ou novo cancelamento.
+    body += '<p class="error" id="cancelled-notice"><strong>Evento cancelado</strong>. Não pode mais ser editado nem publicado.</p>';
+  } else {
+    if (ev.status === 'draft') body += '<form method="post" action="' + base + '/publish"><button type="submit">Publicar evento</button></form>';
+    if (ev.status === 'published') body += '<form method="post" action="' + base + '/cancel" id="cancel-form" onsubmit="return confirm(\'Cancelar o evento? Isso estorna os ingressos confirmados e não pode ser desfeito.\')"><button type="submit">Cancelar evento</button></form>';
+    body += '<h2>Editar evento</h2>' + eventForm(base + '/edit', form || formFromEvent(ev), 'Salvar alterações');
+  }
   body += await operationSections(pool, ev, checkinResult);
   return page(req.user, ev.name, body);
 }
@@ -92,6 +99,7 @@ export function orgRoutes(pool) {
     try {
       const ev = await loadOwnEvent(pool, req.user.id, req.params.id);
       if (!ev) return notFound(req, res);
+      if (ev.status === 'cancelled') return res.status(409).send(await renderManagement(pool, req, ev, { errors: ['Evento cancelado não pode ser editado.'] }));
       const { errors, value } = validateEventInput(req.body);
       if (errors.length) return res.status(422).send(await renderManagement(pool, req, ev, { errors, form: req.body }));
       const result = await updateEvent(pool, req.user.id, ev.id, value);
@@ -111,6 +119,20 @@ export function orgRoutes(pool) {
         return res.status(409).send(await renderManagement(pool, req, ev, { errors: ['Só um evento em rascunho pode ser publicado.'] }));
       }
       res.redirect(303, '/org/events/' + ev.id + '?ok=published');
+    } catch (err) { next(err); }
+  });
+
+  // F06 (R11): cancelar evento publicado (rascunho ou já cancelado: 409; de outro organizador: 404).
+  r.post('/org/events/:id/cancel', async (req, res, next) => {
+    try {
+      const ev = await loadOwnEvent(pool, req.user.id, req.params.id);
+      if (!ev) return notFound(req, res);
+      const result = await cancelEvent(pool, req.user.id, ev.id);
+      if (!result.ok) {
+        const fresh = await loadOwnEvent(pool, req.user.id, ev.id);
+        return res.status(409).send(await renderManagement(pool, req, fresh, { errors: ['Só um evento publicado pode ser cancelado.'] }));
+      }
+      res.redirect(303, '/org/events/' + ev.id + '?ok=cancelled');
     } catch (err) { next(err); }
   });
 

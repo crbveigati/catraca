@@ -63,11 +63,11 @@
       "name": "Cancelamento de evento",
       "wave": "W5",
       "dir": "features/F06-cancelamento",
-      "status": "planned",
-      "branch": null,
-      "pr": null,
+      "status": "in_review",
+      "branch": "feat/F06-cancelamento",
+      "pr": "https://github.com/crbveigati/catraca/pull/6",
       "latestReport": null
     }
   ],
-  "updatedAt": "2026-12-17T02:04:21.213Z"
+  "updatedAt": "2026-12-17T02:04:32.863Z"
 }
