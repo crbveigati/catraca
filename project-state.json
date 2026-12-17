@@ -33,18 +33,18 @@
       "name": "Vitrine, compra, Meus ingressos e gateway simulado",
       "wave": "W3",
       "dir": "features/F03-compra",
-      "status": "in_review",
+      "status": "done",
       "branch": "feat/F03-compra",
       "pr": "https://github.com/crbveigati/catraca/pull/3",
-      "latestReport": null
+      "latestReport": "features/F03-compra/reports/2026-12-16T2250-avaliacao-5.md"
     },
     {
       "id": "F04",
       "name": "API de parceiros",
       "wave": "W4",
       "dir": "features/F04-api-parceiros",
-      "status": "planned",
-      "branch": null,
+      "status": "in_review",
+      "branch": "feat/F04-api-parceiros",
       "pr": null,
       "latestReport": null
     },
