@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((acc, v, i, a) => (v.startsWith('--') ? acc.concat([[v.slice(2), a[i + 1]]]) : acc), []));
 const feature = args.feature; const repo = args.repo; const out = args.out;
-const model = args.model || 'gpt-5.4-mini';
+const model = args.model || 'gpt-5.4';
 const maxTurns = Number(args.turns || 70);
 if (!feature || !repo || !out) { console.error('uso: --feature F0X --repo <clone> --out <arquivo.md>'); process.exit(2); }
 if (!process.env.OPENAI_API_KEY) { console.error('OPENAI_API_KEY ausente'); process.exit(2); }
@@ -39,7 +39,8 @@ const system = [
   '3. Não altere arquivos versionados do repositório. Use /tmp para arquivos temporários (cookies, scripts).',
   '4. Cumpra os pré-requisitos do contrato: se o produto não estiver respondendo em $WEB/health, rode ./scripts/up.sh. As variáveis WEB, API e KEY já estão exportadas no shell.',
   '5. Seja eficiente: agrupe verificações em scripts bash; cada chamada pode durar até 175 s (use timeout_seconds); para esperas longas use sleep dentro da chamada.',
-  '6. Ao terminar, chame submit_report uma única vez, com um veredito (PASS ou FAIL) para cada item: ' + itemIds.join(', ') + '.',
+  '6. Decida cada item comparando a saída observada com o resultado esperado escrito no contrato, parte por parte; registre na evidência o esperado e o observado.',
+  '7. Ao terminar, chame submit_report uma única vez, com um veredito (PASS ou FAIL) para cada item: ' + itemIds.join(', ') + '.',
   '', '=== CONTRATO (' + contractPath + ') ===', contract,
 ].join('\n');
 
