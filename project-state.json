@@ -43,31 +43,31 @@
       "name": "API de parceiros",
       "wave": "W4",
       "dir": "features/F04-api-parceiros",
-      "status": "in_review",
+      "status": "done",
       "branch": "feat/F04-api-parceiros",
-      "pr": null,
-      "latestReport": null
+      "pr": "https://github.com/crbveigati/catraca/pull/4",
+      "latestReport": "features/F04-api-parceiros/reports/2026-12-16T2255-avaliacao-1.md"
     },
     {
       "id": "F05",
       "name": "Check-in e painel do evento",
       "wave": "W4",
       "dir": "features/F05-checkin-painel",
-      "status": "in_review",
+      "status": "done",
       "branch": "feat/F05-checkin-painel",
-      "pr": null,
-      "latestReport": null
+      "pr": "https://github.com/crbveigati/catraca/pull/5",
+      "latestReport": "features/F05-checkin-painel/reports/2026-12-16T2300-avaliacao-2.md"
     },
     {
       "id": "F06",
       "name": "Cancelamento de evento",
       "wave": "W5",
       "dir": "features/F06-cancelamento",
-      "status": "in_progress",
+      "status": "in_review",
       "branch": "feat/F06-cancelamento",
-      "pr": null,
+      "pr": "https://github.com/crbveigati/catraca/pull/6",
       "latestReport": null
     }
   ],
-  "updatedAt": "2026-12-17T01:55:35.610Z"
+  "updatedAt": "2026-12-17T02:04:32.863Z"
 }
