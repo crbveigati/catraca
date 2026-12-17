@@ -34,7 +34,7 @@ export function storeRoutes(pool, config) {
           + '<h2><a href="/events/' + esc(ev.id) + '">' + esc(ev.name) + '</a></h2>'
           + '<p>' + formatDateTime(ev.starts_at) + ' · ' + esc(ev.venue) + ' · ' + brl(ev.price_cents) + '</p>'
           + '<p>Vagas disponíveis: <span class="available">' + ev.available + '</span></p>'
-          + (ev.available <= 0 ? SOLD_OUT : '<p><a href="/events/' + esc(ev.id) + '">Comprar ingresso</a></p>')
+          + (ev.available <= 0 ? '<p class="soldout">Ingressos esgotados</p>' : '<p><a href="/events/' + esc(ev.id) + '">Comprar ingresso</a></p>')
           + '</div>').join('')
         : '<p>Nenhum evento à venda no momento.</p>';
       res.send(page(req.user, 'Vitrine', body));
