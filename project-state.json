@@ -53,10 +53,10 @@
       "name": "Check-in e painel do evento",
       "wave": "W4",
       "dir": "features/F05-checkin-painel",
-      "status": "in_review",
+      "status": "done",
       "branch": "feat/F05-checkin-painel",
       "pr": "https://github.com/crbveigati/catraca/pull/5",
-      "latestReport": "features/F05-checkin-painel/reports/2026-12-16T2256-avaliacao-1.md"
+      "latestReport": "features/F05-checkin-painel/reports/2026-12-16T2300-avaliacao-2.md"
     },
     {
       "id": "F06",
@@ -69,5 +69,5 @@
       "latestReport": null
     }
   ],
-  "updatedAt": "2026-12-17T02:00:22.346Z"
+  "updatedAt": "2026-12-17T02:04:21.213Z"
 }
